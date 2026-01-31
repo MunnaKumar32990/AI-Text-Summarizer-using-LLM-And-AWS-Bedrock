@@ -1,0 +1,4 @@
+# Text Summarization Using LLM and AWS Bedrock
+# Python 3.9+
+
+boto3>=1.28.0

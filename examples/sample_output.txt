@@ -1,0 +1,7 @@
+• AWS is a broad cloud platform with 200+ services (compute, storage, databases, ML).
+• AWS Bedrock is a fully managed service for foundation models from AI21, Anthropic, and Amazon.
+• Enables building and scaling generative AI apps without managing infrastructure.
+• Benefits: security, privacy, and customization with your data.
+• Supports batch and real-time inference.
+• Summarization use case: send long text to Claude or Titan and get concise, faithful summaries.
+• This project uses boto3 to invoke Bedrock from Python for summarization.
