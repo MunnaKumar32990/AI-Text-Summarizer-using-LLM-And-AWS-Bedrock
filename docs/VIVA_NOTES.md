@@ -6,16 +6,16 @@ Quick reference for project viva and demo presentation.
 
 ## 1. Project in One Sentence
 
-We built a text summarization system that sends long text to AWS Bedrock (Claude or Amazon Titan) via Python (boto3) and returns a concise, structured summary that preserves key ideas and avoids hallucinations.
+We built a text summarization system with a **Streamlit web UI** and CLI that sends long text to AWS Bedrock (Claude 3.5 Sonnet or Amazon Titan) via Python (boto3) and returns a concise, structured summary that preserves key ideas and avoids hallucinations.
 
 ---
 
 ## 2. System Flow (Explain in 30 Seconds)
 
-1. User provides input text (file or inline).
-2. Python script builds a summarization prompt (system + user) and calls Bedrock using boto3.
+1. User provides input text (paste in web UI, upload file, or CLI argument).
+2. Python builds a summarization prompt (system + user) and calls Bedrock using boto3.
 3. IAM credentials authenticate the request; Bedrock runs the chosen LLM.
-4. The model returns generated text; we parse it and display (or save) the summary.
+4. The model returns generated text; we parse and display the summary (web UI or terminal).
 
 ---
 
@@ -82,16 +82,22 @@ We built a text summarization system that sends long text to AWS Bedrock (Claude
 ## 10. Demo Commands
 
 ```bash
-# From project root
+# Install dependencies
 pip install -r requirements.txt
 
-# Summarize sample file
+# Launch Web UI (recommended for demo)
+streamlit run app.py
+
+# CLI: Summarize sample file
 python run_summarizer.py --file examples/sample_input.txt
 
-# Or with inline text
+# CLI: Inline text
 python run_summarizer.py --text "Your long paragraph here."
 
-# Save summary to file
+# CLI: Use specific model
+python run_summarizer.py --file examples/sample_input.txt --model claude-3-haiku
+
+# CLI: Save to file
 python run_summarizer.py --file examples/sample_input.txt --output summary.txt
 ```
 
