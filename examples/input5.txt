@@ -1,0 +1,7 @@
+A generative AI system is designed to produce new content such as text, images, or code based on user input. These systems are typically powered by large language models trained on diverse datasets. Users interact with the system through prompts, which guide the model’s output.
+
+One challenge in generative AI systems is ensuring reliability. Models may produce confident but incorrect responses. For this reason, enterprises often apply guardrails such as restricted prompts, output validation, and human-in-the-loop review.
+
+Scalability is another key concern. As usage grows, systems must handle increased traffic while maintaining low latency. Cloud-managed services help address this by dynamically scaling resources.
+
+Ethical considerations include bias, transparency, and responsible deployment. Organizations are increasingly adopting AI governance policies to manage these risks.

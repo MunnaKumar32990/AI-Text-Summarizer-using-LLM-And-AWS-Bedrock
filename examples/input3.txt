@@ -1,0 +1,7 @@
+Automated text summarization systems aim to reduce long documents into shorter versions while preserving essential meaning. These systems generally fall into two categories: extractive summarization and abstractive summarization.
+
+Extractive summarization selects key sentences directly from the source text based on statistical or semantic importance. In contrast, abstractive summarization generates new sentences that paraphrase the original content, similar to how humans summarize information.
+
+Modern summarization systems rely on transformer-based large language models trained on massive datasets. These models use attention mechanisms to understand relationships between words and sentences. While they are powerful, they can sometimes generate information that does not exist in the original text, a phenomenon known as hallucination.
+
+To reduce hallucinations, developers apply prompt constraints, limit temperature, and validate outputs against the source text. In production environments, summarization systems are often combined with logging, monitoring, and human review.
