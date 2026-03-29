@@ -8,6 +8,7 @@ Launch:
     python3 -m streamlit run app.py
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -23,6 +24,31 @@ load_dotenv(PROJECT_ROOT / ".env", override=False)
 
 from config.prompts import DEFAULT_MODEL_ID, SUPPORTED_MODELS
 from src.summarizer import invoke_bedrock
+
+
+def apply_streamlit_secrets() -> str:
+    """Copy Streamlit secrets into environment variables for boto3."""
+    secrets_map = {
+        "AWS_ACCESS_KEY_ID": "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY": "AWS_SECRET_ACCESS_KEY",
+        "AWS_SESSION_TOKEN": "AWS_SESSION_TOKEN",
+        "AWS_REGION": "AWS_REGION",
+        "AWS_DEFAULT_REGION": "AWS_DEFAULT_REGION",
+    }
+
+    region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
+    for secret_name, env_name in secrets_map.items():
+        secret_value = st.secrets.get(secret_name)
+        if secret_value and not os.environ.get(env_name):
+            os.environ[env_name] = str(secret_value)
+
+    return os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or region
+
+
+DEFAULT_REGION = apply_streamlit_secrets()
+HAS_AWS_CREDS = bool(
+    os.environ.get("AWS_ACCESS_KEY_ID") and os.environ.get("AWS_SECRET_ACCESS_KEY")
+)
 
 # ---------------------------------------------------------------------------
 # Page configuration & custom CSS to reduce gaps
@@ -63,6 +89,11 @@ st.caption(
 with st.sidebar:
     st.markdown("### Settings")
 
+    if HAS_AWS_CREDS:
+        st.success("AWS credentials loaded")
+    else:
+        st.warning("Add AWS secrets in Streamlit Cloud before deploying")
+
     model_choice = st.selectbox(
         "Model",
         options=list(SUPPORTED_MODELS.keys()),
@@ -71,7 +102,7 @@ with st.sidebar:
     )
     model_id = SUPPORTED_MODELS[model_choice]
 
-    region = st.text_input("AWS Region", value="us-east-1")
+    region = st.text_input("AWS Region", value=DEFAULT_REGION)
 
     temperature = st.slider(
         "Temperature", min_value=0.0, max_value=1.0, value=0.3, step=0.1,
@@ -196,6 +227,6 @@ if st.button("Analyze Document", type="primary", use_container_width=True):
                     )
                 else:
                     st.info(
-                        "Common fixes: run `aws configure`, check internet, "
-                        "try a different model, or see docs/IAM_SETUP.md."
+                        "Common fixes: add AWS secrets in Streamlit Cloud or run aws configure locally, "
+                        "check internet, try a different model, or see docs/IAM_SETUP.md."
                     )

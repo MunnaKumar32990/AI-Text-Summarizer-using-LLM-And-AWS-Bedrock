@@ -210,4 +210,71 @@ CloudAIML/
 
 ---
 
+## Streamlit Community Cloud Deployment
+
+This project is ready to deploy on Streamlit Community Cloud because the web app entrypoint is the root file `app.py`.
+
+### 1. Push the project to GitHub
+
+Make sure these files are in your repository:
+
+- `app.py`
+- `requirements.txt`
+- `runtime.txt`
+
+Do **not** commit `.env`.
+
+### 2. Create the Streamlit app
+
+1. Open Streamlit Community Cloud.
+2. Sign in with GitHub.
+3. Click **Create app**.
+4. Select this repository.
+5. Set the main file path to `app.py`.
+6. Deploy.
+
+### 3. Add secrets in Streamlit Cloud
+
+In the app dashboard, open **Settings -> Secrets** and add:
+
+```toml
+AWS_ACCESS_KEY_ID = "your_access_key_here"
+AWS_SECRET_ACCESS_KEY = "your_secret_key_here"
+AWS_REGION = "us-east-1"
+```
+
+If you use temporary credentials, also add:
+
+```toml
+AWS_SESSION_TOKEN = "your_session_token_here"
+```
+
+The app reads these secrets automatically and passes them to `boto3`.
+
+### 4. Enable Bedrock access in AWS
+
+Before deploying, confirm both are done:
+
+- The IAM user or role behind the access keys has `bedrock:InvokeModel` permission.
+- The Bedrock model you want to use is enabled in the AWS Bedrock console.
+
+If you want the safest default, use **Amazon Nova Pro (Best)** in the app.
+
+### 5. Common deployment issues
+
+- `AccessDeniedException`: Your IAM policy or Bedrock model access is missing.
+- `ResourceNotFoundException`: The selected model is not enabled in that region.
+- Credentials error: Secrets were not added correctly in Streamlit Cloud.
+
+### 6. Recommended first deployment flow
+
+1. Deploy with `AWS_REGION = "us-east-1"`.
+2. Open the app URL.
+3. Choose **Amazon Nova Pro (Best)**.
+4. Paste sample text and run a test.
+
+This gives you a public URL without needing Vercel, Docker, or a separate backend.
+
+---
+
 *Suitable for project report, viva explanation, and demo presentation.*
